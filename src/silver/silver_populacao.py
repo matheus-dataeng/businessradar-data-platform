@@ -49,11 +49,11 @@ def main():
 
     logger.info("Lendo a tabela bronze_populacao e iniciando transformações")
 
-    df_bronze_estabelecimentos = spark.read.table("workspace.businessradar.bronze_populacao")
-
     try:
 
-        df_converter_populacao = converter_populacao(df_bronze_estabelecimentos)
+        df_bronze_populacao = spark.read.table("workspace.businessradar.bronze_populacao")
+
+        df_converter_populacao = converter_populacao(df_bronze_populacao)
         df_silver_populacao = criar_codigo_ibge(df_converter_populacao)
 
         logger.info("Iniciando gravação da silver_populacao")
@@ -63,7 +63,7 @@ def main():
         logger.info("Transformações concluidas e tabela salva")
 
     except Exception:
-        logger.exception("Falha na tranformação silver população")
+        logger.exception("Falha na transformação silver população")
         raise
 
 if __name__ == "__main__":

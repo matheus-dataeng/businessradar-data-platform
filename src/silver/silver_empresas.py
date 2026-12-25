@@ -28,7 +28,7 @@ def padronizar_empresas(df: DataFrame) -> DataFrame:
 
 def converter_capital_social(df: DataFrame) -> DataFrame:
 
-    logger.info("Convertando tipagem dos dados das empresas")
+    logger.info("Convertendo a tipagem dos dados das empresas")
 
     try:
 
